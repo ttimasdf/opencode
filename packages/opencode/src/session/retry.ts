@@ -55,7 +55,7 @@ export namespace SessionRetry {
   export function retryable(error: Err) {
     const rateLimited = (input: string | undefined) => {
       if (!input) return false
-      return /too many requests|rate[_\s-]?limit/i.test(input)
+      return /too many requests|rate[_\s-]?limit|网络错误/i.test(input)
     }
     const quotaLimited = (input: string | undefined) => {
       if (!input) return false
